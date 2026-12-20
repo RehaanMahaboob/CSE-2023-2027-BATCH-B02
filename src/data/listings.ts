@@ -1,0 +1,6 @@
+import { buyerOffers, cropListings, type MandiPrice } from "./mockData";
+
+export const cropTranslations: Record<MandiPrice["crop"], string> = { Groundnut: "వేరుశెనగ", Tomato: "టమాటా", Cotton: "పత్తి", Chilli: "మిర్చి", Onion: "ఉల్లిపాయ" };
+export type Offer = { id: string; listing_id: string; buyer_name: string; buyer_phone: string; offered_price: number; pickup_note: string | null; status: string; created_at: string | null };
+export type Listing = { id: string; crop_en: string; crop_te: string; quantity_qtl: number; expected_price: number; location: string; status: string; created_at: string | null; buyer_offers: Offer[] };
+export const mockListings: Listing[] = cropListings.map((listing) => ({ id: listing.id, crop_en: listing.crop, crop_te: cropTranslations[listing.crop as MandiPrice["crop"]] ?? listing.crop, quantity_qtl: listing.quantityQuintals, expected_price: listing.pricePerQuintal, location: listing.location, status: "Active", created_at: null, buyer_offers: buyerOffers.filter((offer) => offer.listingId === listing.id).map((offer) => ({ id: `mock-${offer.listingId}`, listing_id: offer.listingId, buyer_name: offer.buyerName, buyer_phone: offer.phone, offered_price: offer.offeredPricePerQuintal, pickup_note: offer.pickupNote, status: "Pending", created_at: null })) }));
